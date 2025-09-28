@@ -10,26 +10,32 @@ from helpers import input_error
 
 # Description of what program can do
 SUPPORTED_COMMANDS_INFO = """
-Supported list of commands:
-hello -> just say 'Hi!'
--- Contacts --
-add 'name' 'phone' -> create contact
-(!) Note that phone should be exactly 10 symbols long.
-change 'name' 'old phone' 'new phone' -> edits phone number of contact.
-phone 'name' -> outputs saved phone numbers of contacts.
-clear -> clear all contacts
--- Birthday --
-add-birthday 'name' 'birthday' -> saves birthday for user. Format 'DD.MM.YYYY'
-show-birthday 'name' -> outputs birthday of user.
-birthdays -> output all upcoming birthdays.
-all -> output all saved contacts.
--- Technical --
-info -> information about supported commands.
-close -> print 'Good bye!' and close assistant.
-exit -> exit script.
+==================== ASSISTANT BOT COMMANDS ====================
 
-Make sure you follow the format of commands, and avoid spaces and plus in
-phone numbers, as they are not supported."""
+Contacts Management:
+  add <name> <phone>           Add new contact. Phone must be exactly 10 digits
+  change <name> <old> <new>    Change a contact's phone number
+  phone <name>                 Show all phone numbers for a contact
+  clear                        Remove all contacts from the address book
+
+Birthday Management:
+  add-birthday <name> <date>   Add a birthday to a contact (format: DD.MM.YYYY)
+  show-birthday <name>         Show the birthday for a contact
+  birthdays                    List all upcoming birthdays in the next 7 days
+
+General:
+  all                          Show all saved contacts
+  info                         Show this help message
+  close                        Print 'Good bye!' and exit the assistant
+  exit                         Exit the program immediately
+  hello                        Just say 'Hi!'
+
+Notes:
+- Phone numbers must be 10 digits (no spaces, plus, or special characters)
+- Birthday format must be DD.MM.YYYY (e.g., 28.09.2025)
+- Arguments in <angle brackets> are required
+===============================================================
+"""
 
 
 @input_error
@@ -49,7 +55,7 @@ def use_case():
         user_input = input("Enter a command: ")
         command, *args = parse_input(user_input)
 
-        if command == 'heelo':
+        if command == 'hello':
             print("Hi!")
         elif command == "info":
             print(format_info())
