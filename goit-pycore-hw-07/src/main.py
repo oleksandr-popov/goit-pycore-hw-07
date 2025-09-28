@@ -9,7 +9,7 @@ from entities import AddressBook, Record, USER_KEY, CONGRATULATION_DATE_KEY
 from helpers import input_error
 
 # Description of what program can do
-SUPPORTED_COMMANDS_INFO = """
+ASSISTANT_INFO = """
 ==================== ASSISTANT BOT COMMANDS ====================
 
 Contacts Management:
@@ -249,7 +249,7 @@ def format_info():
     Returns:
         str: Supported commands info.
     """
-    return SUPPORTED_COMMANDS_INFO
+    return ASSISTANT_INFO
 
 
 if __name__ == "__main__":
